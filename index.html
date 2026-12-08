@@ -552,7 +552,15 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
     }, reduce ? 0 : 450);
   }
   function check() { if (location.hash === '#waitlist') openWaitlist(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
+  // Apps installed before 9 Dec 2026 open /#join from "Not in these cities?". Arriving
+  // on #join from outside the site (no referrer from remarks.co.in) opens the form too;
+  // the hero's own "Get the app" links stay in-page and never reload.
+  function checkFirst() {
+    var fromSite = false;
+    try { fromSite = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {}
+    if (location.hash === '#join' && !fromSite) openWaitlist(); else check();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkFirst); else checkFirst();
   window.addEventListener('hashchange', check);
   // A second tap on the same link changes no hash, so catch the tap too.
   document.addEventListener('click', function (e) {
