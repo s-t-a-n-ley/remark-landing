@@ -145,6 +145,9 @@ body.has-appbar{padding-bottom:84px}
 .owner-line{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;max-width:520px;margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:15.5px;color:rgba(244,244,245,.72)}
 .owner-line a{display:inline-flex;align-items:center;gap:5px;color:#f4f4f5;font-weight:700}
 .owner-line a:hover{text-decoration:underline}
+.browse-line{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center;margin-top:6px;font-size:15.5px;color:rgba(244,244,245,.72)}
+.browse-line a{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#f4f4f5;font-weight:700}
+.browse-line a:hover{text-decoration:underline}
 .phone{box-sizing:border-box;width:332px;max-width:100%;padding:9px;border-radius:46px;background:#0f1012;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.16)}
 .screen{position:relative;overflow:hidden;border-radius:37px;background:#050505}
 .z{position:relative;width:390px;zoom:.8;box-sizing:border-box;background:#050505;color:#f4f4f5}
@@ -269,7 +272,7 @@ img{max-width:100%;pointer-events:none;-webkit-user-drag:none}
 <header class="nav">
 <div class="wrap nav-in">
 <button type="button" class="nav-logo" id="to-top" aria-label="Back to top"><img draggable="false" src="/remarkwhite.png" alt="remark" style="display: block; height: 22px; width: auto"></button>
-<nav class="nav-links" aria-label="Main"><a href="#how">How it works</a><a href="#questions">Questions</a></nav>
+<nav class="nav-links" aria-label="Main"><a href="#how">How it works</a><a href="#questions">Questions</a><a href="/trivandrum">Browse places</a></nav>
 <div class="nav-end"><a class="nav-quiet" href="/restaurants">For restaurants</a><a class="cta sm hide-phone" href="#join">Get the app</a></div>
 </div>
 </header>
@@ -285,6 +288,7 @@ img{max-width:100%;pointer-events:none;-webkit-user-drag:none}
 <a class="store-badge" data-store="android" href="https://play.google.com/store/apps/details?id=in.co.remarks.app" aria-label="Get remark on Google Play"><img src="/img/badges/google-play.png" alt="Get it on Google Play" width="175" height="52"></a>
 </div>
 <p class="note" style="margin: 14px 0 0">Free on iPhone and Android.</p>
+<p class="browse-line"><span>No app yet?</span><a href="/trivandrum">Browse places<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></a></p>
 <details class="wl" id="waitlist">
 <summary><span>Not in <span data-cities="or">Trivandrum or Kochi</span> yet? Get an email when remark reaches your city</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
 <div class="fields">

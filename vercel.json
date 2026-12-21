@@ -1,7 +1,49 @@
 {
   "trailingSlash": false,
   "redirects": [
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/:dir/index.html", "destination": "/:dir", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:dir/index.html",
+      "destination": "/:dir",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/r/:code",
+      "destination": "https://remark-web-nine.vercel.app/r/:code"
+    },
+    {
+      "source": "/w/:path*",
+      "destination": "https://remark-web-nine.vercel.app/w/:path*"
+    },
+    {
+      "source": "/_next/:path*",
+      "destination": "https://remark-web-nine.vercel.app/_next/:path*"
+    },
+    {
+      "source": "/icon1.svg",
+      "destination": "https://remark-web-nine.vercel.app/icon1.svg"
+    },
+    {
+      "source": "/icon2.png",
+      "destination": "https://remark-web-nine.vercel.app/icon2.png"
+    },
+    {
+      "source": "/apple-icon.png",
+      "destination": "https://remark-web-nine.vercel.app/apple-icon.png"
+    },
+    {
+      "source": "/:city((?!img/|restaurants/|privacy/|terms/|support/|delete-account/)[^/.]+)/:slug",
+      "destination": "https://remark-web-nine.vercel.app/:city/:slug"
+    },
+    {
+      "source": "/:city((?!(?:restaurants|privacy|terms|support|delete-account|img|r|w|_next)(?:$|/))[^/.]+)",
+      "destination": "https://remark-web-nine.vercel.app/:city"
+    }
   ]
 }
