@@ -677,6 +677,27 @@ async function handleWL() {
   });
 });
 </script>
+<script>
+// Browse is the one link here that a server has to build. Get it ready while people
+// read, so the tap doesn't wait for it: Chrome keeps the page itself, other browsers
+// only wake the server. Skipped when the phone asks to save data.
+(function () {
+  var c = navigator.connection;
+  if (c && c.saveData) return;
+  function ready() {
+    if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+      var s = document.createElement('script');
+      s.type = 'speculationrules';
+      s.textContent = JSON.stringify({ prefetch: [{ urls: ['/trivandrum'], eagerness: 'immediate' }] });
+      document.head.appendChild(s);
+    } else if (window.fetch) {
+      fetch('/trivandrum', { priority: 'low', credentials: 'omit' }).catch(function () {});
+    }
+  }
+  if (document.readyState === 'complete') setTimeout(ready, 300);
+  else window.addEventListener('load', function () { setTimeout(ready, 300); });
+})();
+</script>
 <script src="/live-cities.js" defer></script>
 </body>
 </html>
